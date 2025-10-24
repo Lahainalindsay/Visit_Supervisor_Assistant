@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% if message %}
+    <div class="message">{{ message }}</div>
+  {% endif %}
+
+  <section>
+    <h2>Record Observation Note</h2>
+    <form method="post" action="/notes">
+      <div>
+        <label for="meeting_id_note">Meeting ID</label>
+        <input id="meeting_id_note" name="meeting_id" type="text" required placeholder="e.g. 123456789" />
+      </div>
+      <div>
+        <label for="author">Author</label>
+        <input id="author" name="author" type="text" placeholder="assistant" />
+      </div>
+      <div>
+        <label for="note_text">Note</label>
+        <textarea id="note_text" name="text" required placeholder="Parent-Child Relationship: Parent maintained eye contact throughout play time."></textarea>
+      </div>
+      <div>
+        <button type="submit">Add Note</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Ingest Transcript</h2>
+    <form method="post" action="/transcripts" enctype="multipart/form-data">
+      <div>
+        <label for="meeting_id_transcript">Meeting ID</label>
+        <input id="meeting_id_transcript" name="meeting_id" type="text" required />
+      </div>
+      <div>
+        <label for="transcript_file">Transcript File (UTF-8 text)</label>
+        <input id="transcript_file" name="transcript" type="file" required />
+      </div>
+      <div>
+        <button type="submit">Upload Transcript</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Generate Summary</h2>
+    <form method="post" action="/summaries">
+      <div>
+        <label for="meeting_id_summary">Meeting ID</label>
+        <input id="meeting_id_summary" name="meeting_id" type="text" required />
+      </div>
+      <div>
+        <label for="sentences">Max entries per section</label>
+        <input id="sentences" name="sentences" type="number" min="1" max="10" value="5" />
+      </div>
+      <div>
+        <button type="submit">Create Summary</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Saved Meetings</h2>
+    {% if meetings %}
+      <table class="list-table">
+        <thead>
+          <tr>
+            <th>Meeting ID</th>
+            <th>Notes</th>
+            <th>Summary</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for meeting in meetings %}
+            <tr>
+              <td>{{ meeting.meeting_id }}</td>
+              <td>{{ meeting.note_count }}</td>
+              <td>{{ 'Ready' if meeting.has_summary else 'Not generated' }}</td>
+              <td class="actions">
+                <a href="/meetings/{{ meeting.meeting_id }}">View notes</a>
+                {% if meeting.has_summary %}
+                  <a href="/summary/{{ meeting.meeting_id }}">View summary</a>
+                {% else %}
+                  <a href="/summary/{{ meeting.meeting_id }}">Build summary</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="empty-state">No meetings stored yet. Add a note or ingest a transcript to get started.</p>
+    {% endif %}
+  </section>
+{% endblock %}

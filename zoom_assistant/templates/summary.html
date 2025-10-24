@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <a class="back-link" href="/">← Back to dashboard</a>
+  <section>
+    <h2>Summary for Meeting {{ meeting_id }}</h2>
+    <pre class="summary">{{ summary }}</pre>
+    <p>
+      The summary file is stored at <code>data/summaries/{{ meeting_id }}_summary.txt</code>.
+    </p>
+  </section>
+{% endblock %}

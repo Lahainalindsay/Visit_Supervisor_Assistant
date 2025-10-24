@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Zoom Meeting Assistant</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+        background: #f5f6f8;
+        color: #1a1c1f;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      header {
+        background: #243b53;
+        color: #fff;
+        padding: 1.2rem 2rem;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+      main {
+        padding: 2rem;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      section {
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      h2 {
+        margin-top: 0;
+        font-size: 1.3rem;
+      }
+      form {
+        display: grid;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+      label {
+        font-weight: 600;
+      }
+      input[type="text"],
+      input[type="number"],
+      textarea {
+        width: 100%;
+        padding: 0.6rem;
+        border-radius: 6px;
+        border: 1px solid #cbd2d9;
+        font-size: 1rem;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+      input[type="file"] {
+        font-size: 0.95rem;
+      }
+      button {
+        background: #2d6cdf;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 0.65rem 1.2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #1f59c5;
+      }
+      .message {
+        background: #ecfdf3;
+        color: #03643f;
+        border: 1px solid #04aa6d;
+        padding: 0.75rem 1rem;
+        border-radius: 6px;
+        margin-bottom: 1.5rem;
+      }
+      .list-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .list-table th,
+      .list-table td {
+        padding: 0.6rem 0.5rem;
+        border-bottom: 1px solid #e4e7eb;
+        text-align: left;
+      }
+      .list-table th {
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        color: #52606d;
+      }
+      .actions a {
+        margin-right: 0.75rem;
+        text-decoration: none;
+        color: #2d6cdf;
+        font-weight: 600;
+      }
+      .actions a:hover {
+        text-decoration: underline;
+      }
+      .empty-state {
+        color: #52606d;
+        font-style: italic;
+      }
+      a.back-link {
+        display: inline-block;
+        margin-bottom: 1rem;
+        color: #2d6cdf;
+        text-decoration: none;
+      }
+      a.back-link:hover {
+        text-decoration: underline;
+      }
+      pre.summary {
+        background: #0b1736;
+        color: #f8fafc;
+        padding: 1rem;
+        border-radius: 6px;
+        overflow-x: auto;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+      ul.note-list {
+        list-style: none;
+        padding: 0;
+      }
+      ul.note-list li {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #e4e7eb;
+      }
+      ul.note-list li:last-child {
+        border-bottom: none;
+      }
+      .note-meta {
+        font-size: 0.85rem;
+        color: #52606d;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Zoom Meeting Assistant</h1>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

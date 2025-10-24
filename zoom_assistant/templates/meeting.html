@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <a class="back-link" href="/">← Back to dashboard</a>
+  <section>
+    <h2>Notes for Meeting {{ meeting_id }}</h2>
+    {% if has_notes %}
+      <ul class="note-list">
+        {% for note in notes %}
+          <li>
+            <div class="note-meta">
+              {{ note.timestamp }} · {{ note.author }}
+            </div>
+            <div>{{ note.text }}</div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty-state">No notes recorded yet for this meeting.</p>
+    {% endif %}
+    <p>
+      {% if summary_available %}
+        <a href="/summary/{{ meeting_id }}">View summary</a>
+      {% else %}
+        <a href="/summary/{{ meeting_id }}">Generate summary</a>
+      {% endif %}
+    </p>
+  </section>
+{% endblock %}
